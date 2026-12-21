@@ -1,0 +1,9 @@
+build/
+tests/
+*.md
+.env
+.env.*
+!.env.example
+data/
+*.json
+!CMakeLists.txt

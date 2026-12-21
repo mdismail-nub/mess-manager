@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Loader2, ArrowLeft, Mail, Lock, User, Home, ShieldCheck, Sparkles } from "lucide-react";
 import { APP_LOGO } from "@/lib/logo";
@@ -14,7 +14,8 @@ import {
   setAdminSession,
   saveStoredMess,
 } from "@/lib/mess-store";
-import { apiClient, getApiBaseUrl, isNetworkOrConnectionError } from "@/lib/api-client";
+import { apiClient, isNetworkOrConnectionError } from "@/lib/api-client";
+import { isFirebaseConfigured, signInWithGoogleForAdmin } from "@/lib/firebase";
 import { useQueryClient } from "@tanstack/react-query";
 
 export const Route = createFileRoute("/auth")({
@@ -29,7 +30,6 @@ function AuthPage() {
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [busy, setBusy] = useState(false);
   const [googleBusy, setGoogleBusy] = useState(false);
-  const googleExchangeStarted = useRef(false);
 
   // Form states
   const [email, setEmail] = useState("");
@@ -52,113 +52,10 @@ function AuthPage() {
       setMessName(queryMessName);
     }
 
-    const errorParam = params.get("error");
-    if (errorParam) {
-      const messages: Record<string, string> = {
-        google_not_configured:
-          "Google sign-in is not set up yet. Please sign in with email, or ask the admin to finish Google setup.",
-        google_cancelled: "Google sign-in was cancelled. You can try again or use email.",
-        google_failed: "Google sign-in failed. Please try again or sign in with email.",
-      };
-      toast.error(messages[errorParam] ?? "Sign-in failed. Please try again.");
-      window.history.replaceState({}, "", window.location.pathname);
-    }
-
-    const googleCode = params.get("google_code");
-    if (googleCode && !googleExchangeStarted.current) {
-      googleExchangeStarted.current = true;
-      setGoogleBusy(true);
-      window.history.replaceState({}, "", window.location.pathname);
-      void (async () => {
-        try {
-          const res = await apiClient.auth.googleExchange(googleCode);
-          if (!res.data || res.error) {
-            toast.error(res.error ?? "Google sign-in failed. Please try again.");
-            setGoogleBusy(false);
-            return;
-          }
-          const createdAt = res.data.createdAt || new Date().toISOString();
-          const inviteCode = res.data.inviteCode || "";
-          const adminMemberId = res.data.memberId || `mem_${res.data.userId.slice(0, 8)}`;
-          setAdminSession({
-            userId: res.data.userId,
-            email: res.data.email,
-            name: res.data.name,
-            messId: res.data.messId,
-            memberId: adminMemberId,
-            token: res.data.token,
-            inviteCode,
-            createdAt,
-          });
-          if (res.data.isNewUser) {
-            saveStoredMess(res.data.messId, {
-              mess: {
-                id: res.data.messId,
-                owner_id: res.data.userId,
-                name: res.data.messName || "My Mess",
-                address: "",
-                manager: res.data.name,
-                start_day: 1,
-                currency: res.data.currency || "BDT (\u09f3)",
-                invite_code: inviteCode,
-                show_invite_to_members: true,
-                meal_categories: [
-                  "Rice",
-                  "Vegetables",
-                  "Fish & meat",
-                  "Eggs",
-                  "Cooking oil",
-                  "Spices",
-                  "Other food",
-                ],
-                household_categories: [
-                  "Wi-Fi",
-                  "Electricity",
-                  "Gas",
-                  "Water",
-                  "Cleaning",
-                  "Other household",
-                ],
-              },
-              members: [
-                {
-                  id: adminMemberId,
-                  user_id: res.data.userId,
-                  role: "admin",
-                  name: res.data.name,
-                  phone: "",
-                  room: "A-1",
-                  joined: createdAt.slice(0, 10),
-                  status: "active",
-                  tone: "primary",
-                },
-              ],
-              meals: [],
-              expenses: [],
-              payments: [],
-              notifications: [],
-            });
-          }
-          await qc.invalidateQueries();
-          toast.success(
-            res.data.isNewUser
-              ? `Welcome, ${res.data.name}! Your mess is ready.`
-              : `Welcome back, ${res.data.name}!`,
-          );
-          navigate({ to: "/dashboard", replace: true });
-        } catch {
-          toast.error("Google sign-in failed. Please try again.");
-          setGoogleBusy(false);
-        }
-      })();
-      return;
-    }
-
     const session = getAdminSession();
     if (session) {
       navigate({ to: "/dashboard", replace: true });
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [navigate]);
 
   const handleSignIn = async (e: React.FormEvent) => {
@@ -309,15 +206,41 @@ function AuthPage() {
     }
   };
 
-  const handleGoogleSignIn = () => {
-    setGoogleBusy(true);
-    const params = new URLSearchParams();
-    if (mode === "signup") {
-      if (messName.trim()) params.set("messName", messName.trim());
-      if (currency) params.set("currency", currency);
+  // Google sign-in is for mess admins only (Firebase). The backend
+  // verifies the ID token and rejects unknown/member accounts with 403.
+  const handleGoogleSignIn = async () => {
+    if (!isFirebaseConfigured()) {
+      toast.error(
+        "Google sign-in is not set up yet. Please sign in with email, or ask the admin to finish Firebase setup.",
+      );
+      return;
     }
-    const query = params.toString();
-    window.location.assign(`${getApiBaseUrl() ?? ""}/api/auth/google${query ? `?${query}` : ""}`);
+    setGoogleBusy(true);
+    try {
+      const idToken = await signInWithGoogleForAdmin();
+      const res = await apiClient.auth.loginWithFirebase(idToken);
+      if (!res.data || res.error) {
+        toast.error(res.error ?? "Google sign-in failed. Please try again.");
+        setGoogleBusy(false);
+        return;
+      }
+      setAdminSession({
+        userId: res.data.userId,
+        email: res.data.email,
+        name: res.data.name,
+        messId: res.data.messId,
+        memberId: res.data.memberId ?? null,
+        token: res.data.token,
+        inviteCode: res.data.inviteCode,
+        createdAt: res.data.createdAt || new Date().toISOString(),
+      });
+      await qc.invalidateQueries();
+      toast.success(`Welcome back, ${res.data.name}!`);
+      navigate({ to: "/dashboard", replace: true });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Google sign-in failed. Please try again.");
+      setGoogleBusy(false);
+    }
   };
 
   const fillDemo = () => {
@@ -403,8 +326,12 @@ function AuthPage() {
               />
             </svg>
           )}
-          {googleBusy ? "Connecting to Google\u2026" : "Continue with Google"}
+          {googleBusy ? "Connecting to Google\u2026" : "Admin sign-in with Google"}
         </Button>
+
+        <p className="mt-2 text-center text-xs text-muted-foreground">
+          Google sign-in works only for existing mess admin accounts.
+        </p>
 
         <div className="mt-5 flex items-center gap-3" aria-hidden="true">
           <span className="h-px flex-1 bg-border" />
@@ -599,7 +526,7 @@ function AuthPage() {
         </div>
 
         <p className="mt-3 text-center text-xs text-muted-foreground">
-          Sign in with Google, or use your email and password.
+          Google sign-in is for mess admins only. Members sign in with email and password.
         </p>
       </div>
     </div>
