@@ -1,0 +1,381 @@
+{
+  "users": [
+    {
+      "id": "usr_demo_admin_1",
+      "email": "admin@mess.com",
+      "password_hash": "ef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f383d4473e94f",
+      "name": "Mess Admin",
+      "mess_id": "mess_demo_central_1",
+      "role": "admin",
+      "created_at": "2026-12-03T11:10:27.112Z"
+    },
+    {
+      "id": "76400846-0376-4f99-a9f5-588931a5c6b9",
+      "email": "mdismailpcc0@gmail.com",
+      "password_hash": "a35b91a5034df62fd813cb27165e21103fe8588db3e1c2ef8038544562e7fa6b",
+      "name": "md ismail",
+      "mess_id": "682be314-1466-4adb-a66f-90f4bd170229",
+      "role": "admin",
+      "created_at": "2026-12-03T11:29:03.668Z"
+    },
+    {
+      "id": "60b17640-4249-4689-95cf-429fd4a54496",
+      "email": "smoke_1796298325@test.com",
+      "password_hash": "scrypt$6fafacd82c7bf197035d5aa8fe8eaa35$6729e8696b0c9193efd62caf44ec70c09c533227bbf30ec5515702d4d9c237078c0106508b2f6734c133e2e236f68899428c3598621de53a465a4e043a822932",
+      "name": "Smoke Admin",
+      "mess_id": "16aa283a-31d2-4ac4-95f3-1e4a8708bb3a",
+      "role": "admin",
+      "created_at": "2026-12-03T11:45:25.685Z"
+    }
+  ],
+  "messes": [
+    {
+      "id": "mess_demo_central_1",
+      "owner_id": "usr_demo_admin_1",
+      "name": "Dhaka Central Mess",
+      "address": "Block C, Bashundhara R/A, Dhaka",
+      "manager": "Mess Admin",
+      "start_day": 1,
+      "currency": "BDT (৳)",
+      "invite_code": "123456",
+      "show_invite_to_members": true,
+      "meal_categories": [
+        "Rice",
+        "Vegetables",
+        "Fish & meat",
+        "Eggs",
+        "Cooking oil",
+        "Spices",
+        "Other food"
+      ],
+      "household_categories": [
+        "Wi-Fi",
+        "Electricity",
+        "Gas",
+        "Water",
+        "Cleaning",
+        "Other household"
+      ],
+      "created_at": "2026-12-03T11:10:27.112Z"
+    },
+    {
+      "id": "682be314-1466-4adb-a66f-90f4bd170229",
+      "owner_id": "76400846-0376-4f99-a9f5-588931a5c6b9",
+      "name": "vertex",
+      "address": "",
+      "manager": "md ismail",
+      "start_day": 1,
+      "currency": "BDT (৳)",
+      "invite_code": "272053",
+      "show_invite_to_members": true,
+      "created_at": "2026-12-03T11:29:03.668Z",
+      "meal_categories": [
+        "Rice",
+        "Vegetables",
+        "Fish & meat",
+        "Eggs",
+        "Cooking oil",
+        "Spices",
+        "Other food"
+      ],
+      "household_categories": [
+        "Wi-Fi",
+        "Electricity",
+        "Gas",
+        "Water",
+        "Cleaning",
+        "Other household"
+      ]
+    },
+    {
+      "id": "16aa283a-31d2-4ac4-95f3-1e4a8708bb3a",
+      "owner_id": "60b17640-4249-4689-95cf-429fd4a54496",
+      "name": "Smoke Mess",
+      "address": "",
+      "manager": "Smoke Admin",
+      "start_day": 1,
+      "currency": "BDT (৳)",
+      "invite_code": "991509",
+      "show_invite_to_members": true,
+      "created_at": "2026-12-03T11:45:25.685Z",
+      "meal_categories": [
+        "Rice",
+        "Vegetables",
+        "Fish & meat",
+        "Eggs",
+        "Cooking oil",
+        "Spices",
+        "Other food"
+      ],
+      "household_categories": [
+        "Wi-Fi",
+        "Electricity",
+        "Gas",
+        "Water",
+        "Cleaning",
+        "Other household"
+      ]
+    }
+  ],
+  "members": [
+    {
+      "id": "mem_admin",
+      "mess_id": "mess_demo_central_1",
+      "user_id": "usr_demo_admin_1",
+      "role": "admin",
+      "name": "Mess Admin",
+      "phone": "01711-000000",
+      "room": "A-1",
+      "joined": "2026-12-03",
+      "status": "active",
+      "tone": "primary",
+      "created_at": "2026-12-03T11:10:27.112Z"
+    },
+    {
+      "id": "mem_rahim",
+      "mess_id": "mess_demo_central_1",
+      "user_id": null,
+      "role": "member",
+      "name": "Rahim Uddin",
+      "phone": "01711-234567",
+      "room": "A-2",
+      "joined": "2026-12-03",
+      "status": "active",
+      "tone": "mint",
+      "created_at": "2026-12-03T11:10:27.112Z"
+    },
+    {
+      "id": "mem_tanvir",
+      "mess_id": "mess_demo_central_1",
+      "user_id": null,
+      "role": "member",
+      "name": "Tanvir Hasan",
+      "phone": "01812-345678",
+      "room": "B-1",
+      "joined": "2026-12-03",
+      "status": "active",
+      "tone": "peach",
+      "created_at": "2026-12-03T11:10:27.112Z"
+    },
+    {
+      "id": "29cd6c5c-8c1b-40a2-ab74-f59325f13833",
+      "mess_id": "682be314-1466-4adb-a66f-90f4bd170229",
+      "user_id": "76400846-0376-4f99-a9f5-588931a5c6b9",
+      "role": "admin",
+      "name": "md ismail",
+      "phone": "",
+      "room": "A-1",
+      "joined": "2026-12-03",
+      "status": "active",
+      "tone": "primary",
+      "created_at": "2026-12-03T11:29:03.668Z"
+    },
+    {
+      "id": "f92dc83d-4971-4b50-82ab-8f94b63c181c",
+      "mess_id": "682be314-1466-4adb-a66f-90f4bd170229",
+      "user_id": null,
+      "role": "member",
+      "name": "kashif",
+      "phone": "",
+      "room": "Unassigned",
+      "joined": "2026-12-03",
+      "status": "active",
+      "tone": "peach",
+      "created_at": "2026-12-03T11:29:31.806Z"
+    },
+    {
+      "id": "8cf0c17c-f4cc-4d64-b537-eb1e33a197b9",
+      "mess_id": "16aa283a-31d2-4ac4-95f3-1e4a8708bb3a",
+      "user_id": "60b17640-4249-4689-95cf-429fd4a54496",
+      "role": "admin",
+      "name": "Smoke Admin",
+      "phone": "",
+      "room": "A-1",
+      "joined": "2026-12-03",
+      "status": "active",
+      "tone": "primary",
+      "created_at": "2026-12-03T11:45:25.685Z"
+    }
+  ],
+  "meals": [
+    {
+      "id": "ml_demo_1",
+      "mess_id": "mess_demo_central_1",
+      "member_id": "mem_admin",
+      "date": "2026-12-01",
+      "breakfast": 1,
+      "lunch": 1,
+      "dinner": 1
+    },
+    {
+      "id": "ml_demo_2",
+      "mess_id": "mess_demo_central_1",
+      "member_id": "mem_rahim",
+      "date": "2026-12-01",
+      "breakfast": 1,
+      "lunch": 1,
+      "dinner": 1
+    },
+    {
+      "id": "ml_demo_3",
+      "mess_id": "mess_demo_central_1",
+      "member_id": "mem_tanvir",
+      "date": "2026-12-01",
+      "breakfast": 0,
+      "lunch": 1,
+      "dinner": 1
+    }
+  ],
+  "expenses": [
+    {
+      "id": "05200079-e958-45aa-bc55-4b6e6f26386a",
+      "mess_id": "16aa283a-31d2-4ac4-95f3-1e4a8708bb3a",
+      "date": "2026-12-05",
+      "type": "meal",
+      "category": "Rice",
+      "description": "",
+      "amount": 450,
+      "member_id": null,
+      "method": "Cash",
+      "created_at": "2026-12-03T11:45:26.344Z"
+    },
+    {
+      "id": "exp_demo_1",
+      "mess_id": "mess_demo_central_1",
+      "date": "2026-12-01",
+      "type": "meal",
+      "category": "Rice",
+      "description": "Miniket rice & daily bazar",
+      "amount": 1850,
+      "member_id": "mem_admin",
+      "method": "Cash",
+      "created_at": "2026-12-03T11:10:27.112Z"
+    },
+    {
+      "id": "exp_demo_2",
+      "mess_id": "mess_demo_central_1",
+      "date": "2026-12-01",
+      "type": "household",
+      "category": "Wi-Fi",
+      "description": "Monthly fiber internet bill",
+      "amount": 1200,
+      "member_id": "mem_admin",
+      "method": "bKash",
+      "created_at": "2026-12-03T11:10:27.112Z"
+    }
+  ],
+  "payments": [
+    {
+      "id": "pay_demo_1",
+      "mess_id": "mess_demo_central_1",
+      "date": "2026-12-01",
+      "member_id": "mem_admin",
+      "amount": 4000,
+      "method": "Cash",
+      "kind": "Deposit",
+      "reference": "Monthly deposit",
+      "created_at": "2026-12-03T11:10:27.112Z"
+    },
+    {
+      "id": "pay_demo_2",
+      "mess_id": "mess_demo_central_1",
+      "date": "2026-12-01",
+      "member_id": "mem_rahim",
+      "amount": 3500,
+      "method": "bKash",
+      "kind": "Deposit",
+      "reference": "Monthly deposit",
+      "created_at": "2026-12-03T11:10:27.112Z"
+    },
+    {
+      "id": "pay_demo_3",
+      "mess_id": "mess_demo_central_1",
+      "date": "2026-12-01",
+      "member_id": "mem_tanvir",
+      "amount": 3500,
+      "method": "Nagad",
+      "kind": "Deposit",
+      "reference": "Monthly deposit",
+      "created_at": "2026-12-03T11:10:27.112Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "bad41d4f-378d-4861-9ae5-7b54a66e3e43",
+      "mess_id": "682be314-1466-4adb-a66f-90f4bd170229",
+      "sender_id": "f92dc83d-4971-4b50-82ab-8f94b63c181c",
+      "recipient_id": null,
+      "title": "New Member Joined",
+      "message": "kashif joined the mess via invite link.",
+      "type": "notice",
+      "created_at": "2026-12-03T11:29:31.807Z"
+    },
+    {
+      "id": "ntf_demo_1",
+      "mess_id": "mess_demo_central_1",
+      "sender_id": "mem_admin",
+      "recipient_id": null,
+      "title": "Welcome to Mess Manager!",
+      "message": "Welcome everyone! You can view meals, bazar records, and monthly balances here anytime.",
+      "type": "notice",
+      "created_at": "2026-12-03T11:10:27.112Z"
+    }
+  ],
+  "guestSessions": [
+    {
+      "id": "b5312e21-afc9-4a08-9872-0cfff122134e",
+      "token": "gst_e719f3f44993e3aad67e0b9559e913394aab66ce1dda7ae2",
+      "mess_id": "682be314-1466-4adb-a66f-90f4bd170229",
+      "member_id": "f92dc83d-4971-4b50-82ab-8f94b63c181c",
+      "role": "member",
+      "expires_at": 1798889371,
+      "revoked": false,
+      "created_at": "2026-12-03T11:29:31.807Z"
+    },
+    {
+      "id": "f6356745-fa2a-4bf2-8e11-41c317ab8c5b",
+      "token": "gst_a38cdffb34a94b3f430b31a63226023ebda2fb72280dcb9d",
+      "mess_id": "mess_demo_central_1",
+      "member_id": "mem_rahim",
+      "role": "member",
+      "expires_at": 1798890326,
+      "revoked": false,
+      "created_at": "2026-12-03T11:45:26.090Z"
+    }
+  ],
+  "authSessions": [
+    {
+      "id": "74829275-09d2-47fa-b0d9-4c761a58d5c6",
+      "token_hash": "dba80b61d329e794b42d722a323bd7b329db2bb21aead08ddd7f3ebd4c244221",
+      "user_id": "usr_demo_admin_1",
+      "mess_id": "mess_demo_central_1",
+      "member_id": "mem_admin",
+      "role": "admin",
+      "expires_at": 1798890325,
+      "revoked": false,
+      "created_at": "2026-12-03T11:45:25.554Z"
+    },
+    {
+      "id": "194af26b-6882-46c2-80ad-e05247613cf1",
+      "token_hash": "c11af1cff6d57ef6ad445f05569a0b83b5962f15d5b22ea6dfffe93b25bba354",
+      "user_id": "60b17640-4249-4689-95cf-429fd4a54496",
+      "mess_id": "16aa283a-31d2-4ac4-95f3-1e4a8708bb3a",
+      "member_id": "8cf0c17c-f4cc-4d64-b537-eb1e33a197b9",
+      "role": "admin",
+      "expires_at": 1798890325,
+      "revoked": true,
+      "created_at": "2026-12-03T11:45:25.685Z"
+    },
+    {
+      "id": "8cf2cf98-cdf7-4165-a9e8-103d98d9b5df",
+      "token_hash": "61bb2d33cbe3fc0f979bfeffa2fbcba0ac5eb0b453bdfb931d949128d66a2b89",
+      "user_id": "usr_demo_admin_1",
+      "mess_id": "mess_demo_central_1",
+      "member_id": "mem_admin",
+      "role": "admin",
+      "expires_at": 1798895979,
+      "revoked": false,
+      "created_at": "2026-12-03T13:19:39.528Z"
+    }
+  ]
+}
