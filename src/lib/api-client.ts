@@ -244,7 +244,10 @@ export const apiClient = {
     async googleStatus() {
       return request<{ configured: boolean }>("/api/auth/google/status", { method: "GET" });
     },
-    async googleExchange(code: string) {
+    // Firebase Google sign-in (admins only). The backend verifies the
+    // Firebase ID token and returns the same session payload as email
+    // login, or a 403 for unknown/member accounts.
+    async loginWithFirebase(idToken: string) {
       return request<{
         userId: string;
         email: string;
@@ -254,13 +257,10 @@ export const apiClient = {
         memberId?: string | null;
         token: string;
         inviteCode?: string;
-        messName?: string;
-        currency?: string;
-        isNewUser?: boolean;
         createdAt?: string;
-      }>("/api/auth/google/exchange", {
+      }>("/api/auth/google/firebase", {
         method: "POST",
-        body: JSON.stringify({ code }),
+        body: JSON.stringify({ idToken }),
       });
     },
     async logout() {
