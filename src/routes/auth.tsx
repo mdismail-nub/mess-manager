@@ -39,6 +39,9 @@ function AuthPage() {
   const [currency, setCurrency] = useState("BDT (৳)");
 
   useEffect(() => {
+    // Pre-warm the backend (Render free tier cold start) while the user
+    // fills the form, so sign-in itself is fast.
+    void apiClient.health.check().catch(() => undefined);
     const params = new URLSearchParams(window.location.search);
     if (params.get("mode") === "signup") {
       setMode("signup");

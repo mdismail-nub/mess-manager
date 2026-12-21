@@ -131,7 +131,10 @@ async function request<T>(endpoint: string, options: RequestInit = {}): Promise<
   try {
     const url = `${config.url}${endpoint}`;
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 20000);
+    // Render free tier can take ~60s to wake from spin-down; keep the
+    // request alive long enough for a cold start to finish instead of
+    // failing in front of the user.
+    const timeoutId = setTimeout(() => controller.abort(), 75000);
 
     const response = await fetch(url, {
       ...options,
