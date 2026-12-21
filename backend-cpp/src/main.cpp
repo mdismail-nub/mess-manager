@@ -1839,8 +1839,15 @@ static void handleApi(const httplib::Request& req, httplib::Response& res) {
       return;
     }
 
-    // 0. Health check
-    if (pathname == "/api/health" && method == "GET") {
+    // 0. Health check (HEAD too: uptime monitors ping with HEAD)
+    if (pathname == "/api/health" && (method == "GET" || method == "HEAD")) {
+      if (method == "HEAD") {
+        res.status = 200;
+        res.set_header("Cache-Control", "no-store, no-cache, must-revalidate");
+        applyCors(req, res);
+        securityHeaders(res);
+        return;
+      }
       int64_t uptime = std::chrono::duration_cast<std::chrono::seconds>(
                            std::chrono::steady_clock::now() - g_startedAt)
                            .count();
@@ -2890,7 +2897,7 @@ int main() {
   auto handler = [](const httplib::Request& req, httplib::Response& res) {
     handleApi(req, res);
   };
-  svr.Get(R"(/api/.*)", handler);
+  svr.Get(R"(/api/.*)", handler);  // cpp-httplib routes HEAD to Get handlers
   svr.Post(R"(/api/.*)", handler);
   svr.Put(R"(/api/.*)", handler);
   svr.Delete(R"(/api/.*)", handler);

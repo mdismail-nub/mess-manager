@@ -74,6 +74,8 @@ def main():
     check("health 200 ok", status == 200 and health.get("status") == "ok", f"{status} {health}")
     check("health shape", all(k in health for k in
           ("service", "framework", "version", "database", "uptime_seconds")), str(health))
+    status, _, _ = req(base, "HEAD", "/api/health")
+    check("health HEAD 200 (uptime monitors)", status == 200, str(status))
 
     # Register admin (register-admin alias)
     status, admin, _ = req(base, "POST", "/api/auth/register-admin", {
